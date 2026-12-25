@@ -1,0 +1,24 @@
+# Same pattern as the other apps: traefik on websecure, no tls block.
+# Cloudflare Tunnel ends TLS and sends *.dayshmookh.work to traefik.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dashanan
+  namespace: dashanan
+  labels:
+    app: dashanan
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: dashanan.dayshmookh.work
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dashanan
+                port:
+                  number: 80

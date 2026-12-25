@@ -1,0 +1,9 @@
+.git
+.claude
+.nojekyll
+k8s
+scripts
+README.md
+Dockerfile
+.dockerignore
+assets/.gitkeep
